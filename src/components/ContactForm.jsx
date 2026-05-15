@@ -1,110 +1,147 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import contact from "../assets/contactus.png";
-import '../css/contactForm.css';
+import "../css/contactForm.css";
 
 function ContactForm() {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [errors, setErrors] = useState({});
+  const [successMessage, setSuccessMessage] = useState("");
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.name.trim()) newErrors.name = "Please enter your name";
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Please enter your email";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Please enter a valid email";
+    }
+
+    if (!formData.subject.trim()) newErrors.subject = "Please enter a subject";
+    if (!formData.message.trim())
+      newErrors.message = "Please enter your message";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleChange = (e) => {
+    const { id, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [id]: value,
+    }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [id]: "",
+    }));
+
+    setSuccessMessage("");
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!validateForm()) return;
+
+    setSuccessMessage("✔ Message Sent Successfully!");
+
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
     });
+  };
 
-    const [errors, setErrors] = useState({});
+  return (
+    <div className="contact">
+      <div className="container">
+        <div className="section-header text-center">
+          <h3>Get In Touch</h3>
+          <h2>Contact for any query</h2>
+        </div>
 
-    const validateForm = () => {
-        let errors = {};
-        let isValid = true;
+        <div className="contact-img">
+          <img src={contact} alt="Contact us" />
+        </div>
 
-        if (!formData.name.trim()) {
-            errors.name = 'Please enter your name';
-            isValid = false;
-        }
+        <div className="contact-form modern-contact-form">
+          {successMessage && <div className="sent">{successMessage}</div>}
 
-        if (!formData.email.trim()) {
-            errors.email = 'Please enter your email';
-            isValid = false;
-        } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-            errors.email = 'Please enter a valid email address';
-            isValid = false;
-        }
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="form-row">
+              <div className="control-group">
+                <label htmlFor="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Enter your name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  autoComplete="name"
+                />
+                {errors.name && <p className="text-danger">{errors.name}</p>}
+              </div>
 
-        if (!formData.subject.trim()) {
-            errors.subject = 'Please enter a subject';
-            isValid = false;
-        }
-
-        if (!formData.message.trim()) {
-            errors.message = 'Please enter your message';
-            isValid = false;
-        }
-
-        setErrors(errors);
-        return isValid;
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (validateForm()) {
-            // Perform action (e.g., send form data to server)
-            document.getElementById("success").innerHTML="✔ Message Sent Successfully!";
-            console.log('Form submitted successfully');
-            // Reset form fields
-            setFormData({
-                name: '',
-                email: '',
-                subject: '',
-                message: ''
-            });
-        }else{
-            document.getElementById("success").innerHTML="";
-        }
-    };
-
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.id]: e.target.value });
-    };
-    return (
-        <>
-            {/* <!-- Contact Start --> */}
-            <div className="contact">
-                <div className="container">
-                    <div className="section-header text-center">
-                        <h3>Get In Touch</h3>
-                        <h2>Contact for any query</h2>
-                    </div>
-                    <div className="contact-img">
-                        <img src={contact} alt="Image" />
-                    </div>
-                    <div className="contact-form">
-                        <div className='sent text-success' id="success"></div>
-                        <form name="sentMessage" id="contactForm" onSubmit={handleSubmit} noValidate>
-                            <div className="control-group">
-                                <input type="text" className="form-control" id="name" placeholder="Your Name" value={formData.name} onChange={handleChange} autoComplete='name' required />
-                                <p className="text-danger">{errors.name}</p>
-                            </div>
-                            <div className="control-group">
-                                <input type="email" className="form-control" id="email" placeholder="Your Email" value={formData.email} onChange={handleChange} autoComplete='email' required />
-                                <p className="text-danger">{errors.email}</p>
-                            </div>
-                            <div className="control-group">
-                                <input type="text" className="form-control" id="subject" placeholder="Subject" value={formData.subject} onChange={handleChange} required />
-                                <p className="text-danger">{errors.subject}</p>
-                            </div>
-                            <div className="control-group">
-                                <textarea className="form-control" id="message" placeholder="Message" value={formData.message} onChange={handleChange} required></textarea>
-                                <p className="text-danger">{errors.message}</p>
-                            </div>
-                            <div>
-                                <button className="btn btn-custom" type="submit" id="sendMessageButton">Send Message</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+              <div className="control-group">
+                <label htmlFor="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Enter your email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  autoComplete="email"
+                />
+                {errors.email && <p className="text-danger">{errors.email}</p>}
+              </div>
             </div>
-            {/* <!-- Contact End --> */}
-        </>
-    );
+
+            <div className="control-group">
+              <label htmlFor="subject">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                placeholder="How can we help?"
+                value={formData.subject}
+                onChange={handleChange}
+              />
+              {errors.subject && (
+                <p className="text-danger">{errors.subject}</p>
+              )}
+            </div>
+
+            <div className="control-group">
+              <label htmlFor="message">Message</label>
+              <textarea
+                id="message"
+                placeholder="Write your message..."
+                value={formData.message}
+                onChange={handleChange}
+              ></textarea>
+              {errors.message && (
+                <p className="text-danger">{errors.message}</p>
+              )}
+            </div>
+
+            <button className="btn btn-custom" type="submit">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default ContactForm;

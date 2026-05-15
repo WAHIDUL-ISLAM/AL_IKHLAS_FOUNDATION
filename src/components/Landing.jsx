@@ -6,8 +6,8 @@ export default function Landing() {
   const navigate = useNavigate();
 
   return (
-    <div className="landing">
-      <span className="left">
+    <section className="landing">
+      <div className="left">
         <div className="caption1">
           <hr />
           <h4>WE ARE AL-IKHLAS JUBO FOUNDATION</h4>
@@ -46,11 +46,15 @@ export default function Landing() {
             </button>
           </div>
         </div>
-      </span>
+      </div>
 
-      <span className="right">
-        <img src={main} alt="Al-Ikhlas Jubo Foundation community work" />
-      </span>
-    </div>
+      <div className="right">
+        <img
+          src={main}
+          alt="Al-Ikhlas Jubo Foundation community work"
+          className="landing-image"
+        />
+      </div>
+    </section>
   );
 }

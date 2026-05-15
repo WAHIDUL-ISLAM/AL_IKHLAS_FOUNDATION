@@ -30,14 +30,26 @@ export default function Navbar() {
     }
 
     window.addEventListener("scroll", toggleStickyNavbar);
+    toggleStickyNavbar();
 
     return () => {
       window.removeEventListener("scroll", toggleStickyNavbar);
     };
-  }, []);
+  }, [path]);
+
+  function handleLogout() {
+    if (auth === "USER") {
+      localStorage.removeItem("NGO");
+    } else {
+      localStorage.removeItem("ADMIN_NGO");
+    }
+
+    setAuth("");
+    navigate("/");
+  }
 
   return (
-    <div className="navbar navbar-expand-lg bg-dark navbar-dark">
+    <nav className="navbar navbar-expand-lg bg-dark navbar-dark">
       <div className="container-fluid">
         <Link to="/" className="navbar-brand brand-logo">
           <img src={logo} alt="Al-Ikhlas Jubo Foundation Logo" />
@@ -49,15 +61,15 @@ export default function Navbar() {
           className="navbar-toggler"
           data-bs-toggle="collapse"
           data-bs-target="#navbarCollapse"
+          aria-controls="navbarCollapse"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        <div
-          className="collapse navbar-collapse justify-content-between"
-          id="navbarCollapse"
-        >
-          <div className="navbar-nav ml-auto">
+        <div className="collapse navbar-collapse" id="navbarCollapse">
+          <div className="navbar-nav ms-auto align-items-lg-center">
             <Link
               to="/"
               className={`nav-item nav-link ${path === "/" ? "active" : ""}`}
@@ -88,33 +100,33 @@ export default function Navbar() {
               onMouseEnter={() => setDropdownOpen(true)}
               onMouseLeave={() => setDropdownOpen(false)}
             >
-              <Link
-                to="#"
+              <span
                 className="nav-link dropdown-toggle"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
+                role="button"
+                onClick={() => setDropdownOpen(!dropdownOpen)}
               >
                 Pages
-              </Link>
+              </span>
 
-              <div
-                className={
-                  dropdownOpen ? "dropdown-menu show" : "dropdown-menu"
-                }
-              >
+              <div className={`dropdown-menu ${dropdownOpen ? "show" : ""}`}>
                 <Link to="/" className="dropdown-item">
                   Detail Page
                 </Link>
+
                 <Link to="/about" className="dropdown-item">
                   What We Do
                 </Link>
+
                 <Link to="/event" className="dropdown-item">
                   Meet The Team
                 </Link>
+
                 <Link to="/contact" className="dropdown-item">
                   Become A Volunteer
                 </Link>
+
                 <hr className="dropdown-divider" />
+
                 <Link to="/donate" className="dropdown-item">
                   Donate Now
                 </Link>
@@ -130,18 +142,11 @@ export default function Navbar() {
               Contact
             </Link>
 
-            {auth.length > 0 && (
+            {auth && (
               <button
-                onClick={() => {
-                  auth === "USER"
-                    ? localStorage.removeItem("NGO")
-                    : localStorage.removeItem("ADMIN_NGO");
-
-                  setAuth("");
-                  navigate("/");
-                }}
+                onClick={handleLogout}
                 type="button"
-                className="btn btn-outline-danger ms-lg-3"
+                className="btn btn-outline-danger ms-lg-3 mt-2 mt-lg-0"
               >
                 LOGOUT {auth}
               </button>
@@ -149,6 +154,6 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }
