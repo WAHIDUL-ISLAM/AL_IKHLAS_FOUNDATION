@@ -1,0 +1,160 @@
+/* Define a common style for the landing div */
+.landing {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 600px;
+  background: linear-gradient(
+    109.6deg,
+    rgb(1, 24, 54) 11.2%,
+    rgba(0, 37, 84, 0.8) 100.2%
+  );
+
+  @media (max-width: 991.98px) {
+    flex-direction: column;
+    height: auto;
+    min-height: auto;
+    padding: 30px 15px;
+  }
+}
+
+/* Define a style for the left span */
+.left {
+  flex: 1;
+  padding: 20px;
+  text-align: left;
+
+  hr {
+    background-color: yellow;
+    border: 1px solid yellow;
+    height: 1px;
+    margin-right: 0.5em;
+    width: 60%;
+  }
+
+  h4 {
+    font-size: 1.35rem;
+    font-style: italic;
+    color: yellowgreen;
+  }
+
+  .titles {
+    max-width: 700px;
+    margin-left: 80px;
+    margin-top: 7rem;
+  }
+
+  .caption1 {
+    display: flex;
+    align-items: center;
+  }
+
+  .caption2 {
+    p {
+      font-size: clamp(1.4rem, 4vw, 2.5rem);
+      line-height: 1.4;
+      word-break: break-word;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+
+      span {
+        color: yellow;
+      }
+    }
+  }
+
+  .caption3 {
+    max-width: 450px;
+
+    p {
+      font-size: 1.25rem;
+      font-weight: 200;
+      font-style: oblique 40deg;
+      color: white;
+    }
+  }
+
+  .btns {
+    display: flex;
+    justify-content: space-between;
+    max-width: 250px;
+    margin-top: 20px;
+  }
+
+  /* Tablet + Mobile */
+  @media (max-width: 991.98px) {
+    padding: 10px;
+    text-align: center;
+
+    hr {
+      width: 60px;
+      border: 0.5px solid yellow;
+      margin-right: 10px;
+    }
+
+    h4 {
+      font-size: 0.9rem;
+    }
+
+    .caption1 {
+      justify-content: center;
+    }
+
+    .titles {
+      max-width: 100%;
+      margin-left: 0;
+      margin-top: 1.5rem;
+    }
+
+    .caption2 {
+      p {
+        font-size: 1.45rem;
+        line-height: 1.5;
+      }
+    }
+
+    .caption3 {
+      max-width: 100%;
+
+      p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+    }
+
+    .btns {
+      justify-content: center;
+      gap: 12px;
+      max-width: 100%;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+/* Define a style for the right span */
+.right {
+  flex: 0;
+  padding: 0;
+
+  img {
+    width: 700px;
+    height: 600px;
+    object-fit: cover;
+  }
+
+  /* Tablet + Mobile */
+  @media (max-width: 991.98px) {
+    width: 100%;
+    padding: 15px 0 0;
+
+    img {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+  }
+}

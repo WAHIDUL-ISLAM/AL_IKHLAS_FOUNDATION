@@ -1,0 +1,103 @@
+.hero-container {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+  background-image: url("https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+.typewriter {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: fit-content;
+}
+
+.typewriter h2 {
+  color: white;
+  font-size: 34px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+/**********************************/
+/******** Desktop Animation *******/
+/**********************************/
+@media (min-width: 1025px) {
+  .typewriter h2 {
+    overflow: hidden;
+    border-right: 0.1em solid orange;
+    white-space: nowrap;
+    margin: 0 auto;
+    animation: typing 7.5s steps(40) infinite,
+      blink-caret 0.75s infinite;
+  }
+}
+
+/**********************************/
+/******** Tablet + Mobile *********/
+/**********************************/
+@media (max-width: 1024px) {
+  .hero-container {
+    height: 500px;
+    background-position: center;
+  }
+
+  .typewriter {
+    top: 82%;
+    left: 50%;
+    width: 90%;
+    text-align: center;
+  }
+
+  .typewriter h2 {
+    font-size: 16px;
+    white-space: normal;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    animation: none;
+    border-right: none;
+  }
+}
+
+/**********************************/
+/********** Animations ************/
+/**********************************/
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+
+  50% {
+    width: 100%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: orange;
+  }
+}
